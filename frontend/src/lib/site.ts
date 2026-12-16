@@ -25,14 +25,15 @@ export const SITE = {
   areaServed: "IN",
   addresses: {
     registered: {
-      street: "Palamau",
+      street: "C/O Chinta Devi, Village Samudih, P.O. Jhargara, Japla",
       locality: "Palamau",
       region: "Jharkhand",
+      postalCode: "822116",
       country: "IN",
     },
     operational: {
-      street: "BIT Sindri",
-      locality: "Dhanbad",
+      street: "Birsa Institute of Technology (BIT) Sindri",
+      locality: "Sindri, Dhanbad",
       region: "Jharkhand",
       postalCode: "828123",
       country: "IN",
