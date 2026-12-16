@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chakravega OG image</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      Source for public/og-image.png (1200x630).
+      Regenerate with:  npm run og:image
+      (renders this page in headless Chrome/Edge and saves a 1x screenshot).
+    -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        background: #080b10;
+        color: #e8edf2;
+        font-family: "Inter", sans-serif;
+        position: relative;
+      }
+      .glow-a {
+        position: absolute; top: -220px; right: -120px; width: 620px; height: 620px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 194, 255, 0.28) 0%, rgba(0, 194, 255, 0) 70%);
+      }
+      .glow-b {
+        position: absolute; bottom: -260px; left: -160px; width: 620px; height: 620px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 136, 179, 0.22) 0%, rgba(0, 136, 179, 0) 70%);
+      }
+      .frame {
+        position: absolute; inset: 24px;
+        border: 1px solid rgba(0, 194, 255, 0.25);
+      }
+      .content {
+        position: relative; width: 100%; height: 100%;
+        padding: 64px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .row { display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; align-items: center; gap: 18px; }
+      .mark {
+        width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+        border: 2px solid #00c2ff; color: #00c2ff;
+        font-family: "Inter Tight", sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 2px;
+      }
+      .brand-name {
+        font-family: "Inter Tight", sans-serif; font-size: 20px; font-weight: 700;
+        letter-spacing: 4px; color: #e8edf2; line-height: 1.25;
+      }
+      .brand-sub { font-size: 12px; letter-spacing: 5px; color: #8899aa; }
+      .site { font-size: 16px; letter-spacing: 2px; color: #8899aa; }
+      .eyebrow {
+        font-size: 14px; letter-spacing: 4px; color: #00c2ff; text-transform: uppercase; margin-bottom: 22px;
+      }
+      h1 {
+        font-family: "Inter Tight", sans-serif; font-size: 62px; line-height: 1.08;
+        font-weight: 700; letter-spacing: -1px; max-width: 900px; color: #f2f6fa;
+      }
+      .bottom { border-top: 1px solid rgba(61, 90, 107, 0.45); padding-top: 22px; }
+      .bottom .left { font-size: 18px; color: #8899aa; }
+      .bottom .right { font-size: 18px; color: #00c2ff; font-weight: 600; font-family: "Inter Tight", sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div class="glow-a"></div>
+    <div class="glow-b"></div>
+    <div class="frame"></div>
+    <div class="content">
+      <div class="row">
+        <div class="brand">
+          <div class="mark">CV</div>
+          <div>
+            <div class="brand-name">CHAKRAVEGA</div>
+            <div class="brand-sub">TECHNOLOGIES</div>
+          </div>
+        </div>
+        <div class="site">www.chakravega.com</div>
+      </div>
+
+      <div>
+        <div class="eyebrow">Deep-Tech Group &middot; India</div>
+        <h1>Engineering Intelligence for a Safer and Smarter Future.</h1>
+      </div>
+
+      <div class="row bottom">
+        <div class="left">AI &middot; Industrial Intelligence &middot; Digital Infrastructure</div>
+        <div class="right">JhariaWatch &middot; PragyaTek Solutions</div>
+      </div>
+    </div>
+  </body>
+</html>

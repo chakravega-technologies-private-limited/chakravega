@@ -2,17 +2,18 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-const navLinks = [
+const navLinks: { label: string; id?: string; href?: string }[] = [
   { label: "Company", id: "company" },
-  { label: "Products", id: "business-units" },
+  { label: "Group Companies", id: "business-units" },
   { label: "Industries", id: "industries" },
+  { label: "JhariaWatch", href: "/products/jhariawatch" },
   { label: "Technology", id: "technology" },
   { label: "Leadership", id: "leadership" },
   { label: "Careers", id: "careers" },
-  { label: "Contact", id: "contact" },
 ];
 
 export default function Navbar() {
@@ -81,22 +82,38 @@ export default function Navbar() {
 
         {/* Center nav — desktop */}
         <div className="hidden lg:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={`/?section=${link.id}`}
-              onClick={navigateToSection(link.id)}
-              className="px-3 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200"
-              style={{
-                color: "var(--text-secondary)",
-                fontFamily: "Inter, sans-serif",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cool-white)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.href ? (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="px-3 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200"
+                style={{
+                  color: "var(--text-secondary)",
+                  fontFamily: "Inter, sans-serif",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cyan)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.label}
+                href={`/?section=${link.id}`}
+                onClick={navigateToSection(link.id ?? "")}
+                className="px-3 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200"
+                style={{
+                  color: "var(--text-secondary)",
+                  fontFamily: "Inter, sans-serif",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cool-white)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+              >
+                {link.label}
+              </a>
+            )
+          )}
         </div>
 
         {/* Right CTA — desktop */}
@@ -141,21 +158,37 @@ export default function Navbar() {
           style={{ borderColor: "rgba(61,90,107,0.2)" }}
         >
           <div className="container-wide py-6 flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={`/?section=${link.id}`}
-                onClick={navigateToSection(link.id)}
-                className="py-3 text-[14px] font-medium transition-colors border-b"
-                style={{
-                  color: "var(--text-secondary)",
-                  borderColor: "rgba(61,90,107,0.15)",
-                  fontFamily: "Inter, sans-serif",
-                }}
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.href ? (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="py-3 text-[14px] font-medium transition-colors border-b"
+                  style={{
+                    color: "var(--cyan)",
+                    borderColor: "rgba(61,90,107,0.15)",
+                    fontFamily: "Inter, sans-serif",
+                  }}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.label}
+                  href={`/?section=${link.id}`}
+                  onClick={navigateToSection(link.id ?? "")}
+                  className="py-3 text-[14px] font-medium transition-colors border-b"
+                  style={{
+                    color: "var(--text-secondary)",
+                    borderColor: "rgba(61,90,107,0.15)",
+                    fontFamily: "Inter, sans-serif",
+                  }}
+                >
+                  {link.label}
+                </a>
+              )
+            )}
             <a
               href="/?section=contact"
               onClick={navigateToSection("contact")}

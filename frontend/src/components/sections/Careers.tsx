@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Code2, Brain, BarChart3, Layers } from "lucide-react";
+import { SITE } from "@/lib/site";
 
 const openings = [
   { role: "AI/ML Engineer", type: "Full-time · Remote", icon: Brain },
@@ -152,7 +153,7 @@ export default function Careers() {
                 Don&#39;t see your role? We&#39;re always open to exceptional talent.
               </p>
               <a
-                href="mailto:chakravegatechnologies@gmail.com"
+                href={`mailto:${SITE.email}`}
                 className="text-[11px] font-semibold tracking-[0.08em] uppercase"
                 style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
               >

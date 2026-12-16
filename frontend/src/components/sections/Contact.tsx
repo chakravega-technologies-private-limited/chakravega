@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
+import { SITE } from "@/lib/site";
 
 export default function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -134,13 +135,13 @@ export default function Contact() {
                     <div className="text-[10px] tracking-wide mb-1" style={{ color: "var(--text-muted)", fontFamily: "Inter Tight, sans-serif" }}>EMAIL</div>
                     <div className="flex flex-col gap-1">
                       <a
-                        href="mailto:chakravegatechnologies@gmail.com"
+                        href={`mailto:${SITE.email}`}
                         className="text-sm transition-colors duration-200"
                         style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
                         onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cool-white)")}
                         onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
                       >
-                        chakravegatechnologies@gmail.com
+                        {SITE.email}
                       </a>
                       <a
                         href="mailto:jhariawatch@chakravega.com"

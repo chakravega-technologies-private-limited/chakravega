@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Play } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowDown } from "lucide-react";
 
 const metrics = [
-  { value: 2, suffix: "", label: "Deep-Tech Business Units" },
+  { value: 2, suffix: "", label: "Group Companies" },
   { value: 8, suffix: "+", label: "Industries Supported" },
   { value: 15, suffix: "+", label: "Engineering Capabilities" },
   { value: 5, suffix: "", label: "Future Technologies" },
@@ -218,15 +219,16 @@ export default function Hero() {
               className="text-sm sm:text-base lg:text-lg max-w-2xl mb-8 sm:mb-12 leading-relaxed"
               style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
             >
-              Chakravega Technologies develops advanced AI systems, industrial intelligence
-              platforms, digital infrastructure solutions, and enterprise engineering systems
-              designed to solve high-impact real-world challenges.
+              Chakravega Technologies is an Indian deep-tech group that builds companies for
+              high-stakes problems. Our flagship,{" "}
+              <span style={{ color: "var(--cool-white)" }}>JhariaWatch</span>, turns satellite
+              radar into household-level land-subsidence early warning for the Jharia Coalfield.
             </p>
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="#business-units"
+              <Link
+                href="/products/jhariawatch"
                 className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 text-[13px] font-semibold tracking-[0.08em] uppercase transition-all duration-300"
                 style={{
                   background: "var(--cyan)",
@@ -242,9 +244,9 @@ export default function Hero() {
                   e.currentTarget.style.boxShadow = "none";
                 }}
               >
-                Explore Products
-                <ChevronDown size={14} className="group-hover:translate-y-0.5 transition-transform" />
-              </a>
+                Explore JhariaWatch
+                <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+              </Link>
 
               <a
                 href="#company"
@@ -263,8 +265,8 @@ export default function Hero() {
                   e.currentTarget.style.color = "var(--text-secondary)";
                 }}
               >
-                <Play size={12} style={{ color: "var(--cyan)" }} />
-                Watch Our Vision
+                <ArrowDown size={14} style={{ color: "var(--cyan)" }} />
+                Who We Are
               </a>
             </div>
           </div>

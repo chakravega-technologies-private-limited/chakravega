@@ -1,54 +1,67 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import CookieBanner from "@/components/CookieBanner";
+import JsonLd from "@/components/JsonLd";
+import { OG_IMAGE, organizationGraph } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  title: "Chakravega Technologies Pvt. Ltd. | Engineering Intelligence for a Safer and Smarter Future",
-  description:
-    "Chakravega Technologies develops advanced AI systems, industrial intelligence platforms, digital infrastructure solutions, and enterprise engineering systems designed to solve high-impact real-world challenges.",
-  keywords: [
-    "AI systems",
-    "industrial intelligence",
-    "deep tech India",
-    "coal mine safety",
-    "JhariaWatch",
-    "PragyaTek",
-    "enterprise engineering",
-    "digital infrastructure",
-    "Jharkhand",
-  ],
-  metadataBase: new URL("https://chakravegatechnologies.com"),
-  authors: [{ name: "Chakravega Technologies Private Limited" }],
-  creator: "Chakravega Technologies Private Limited",
-  applicationName: "Chakravega Technologies",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
+  },
+  description: SITE.description,
+  keywords: [...SITE.keywords],
+  authors: [{ name: SITE.legalName, url: SITE.url }],
+  creator: SITE.legalName,
+  publisher: SITE.legalName,
+  applicationName: SITE.name,
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/images/chakravega_logo.png",
     shortcut: "/images/chakravega_logo.png",
     apple: "/images/chakravega_logo.png",
   },
-  alternates: {
-    canonical: "https://chakravegatechnologies.com",
-  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://chakravegatechnologies.com",
-    title: "Chakravega Technologies | Engineering Intelligence",
-    description:
-      "Advanced AI, industrial intelligence, and enterprise engineering systems from India.",
-    siteName: "Chakravega Technologies",
-    images: ["/images/chakravega_logo.png"],
+    url: SITE.url,
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chakravega Technologies | Engineering Intelligence",
-    description: "Advanced AI and industrial intelligence from India.",
-    images: ["/images/chakravega_logo.png"],
+    title: SITE.title,
+    description: SITE.description,
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#080B10",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -57,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-IN" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -65,12 +78,21 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        {/*
+          The design system references "Inter Tight" / "Inter" by name in inline
+          styles across every section, so the stylesheet is loaded directly
+          instead of through next/font (whose hashed family names would require
+          rewriting each of those inline styles).
+        */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
           rel="stylesheet"
         />
+        <meta name="format-detection" content="telephone=no" />
       </head>
       <body className="antialiased">
+        <JsonLd data={organizationGraph()} />
         {children}
         <CookieBanner />
       </body>

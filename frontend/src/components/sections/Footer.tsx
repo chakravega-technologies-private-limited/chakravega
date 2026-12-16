@@ -1,20 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import { getCompany, SITE } from "@/lib/site";
+
+const jhariawatch = getCompany("jhariawatch");
+const pragyatek = getCompany("pragyatek");
 
 const footerLinks = {
   Products: [
-    { label: "JhariaWatch", href: "https://jhariyawatch.onrender.com/" },
-    { label: "PragyaTek Solutions", href: "https://kamtech-solutions.onrender.com/" },
+    { label: "JhariaWatch", href: jhariawatch.website },
+    { label: "JhariaWatch — company story", href: "/products/jhariawatch" },
+    { label: "PragyaTek Solutions", href: pragyatek.website },
   ],
   Industries: [
-    { label: "Mining", href: "#industries" },
-    { label: "Government", href: "#industries" },
-    { label: "Manufacturing", href: "#industries" },
-    { label: "Energy", href: "#industries" },
+    { label: "Mining", href: "/?section=industries" },
+    { label: "Government", href: "/?section=industries" },
+    { label: "Manufacturing", href: "/?section=industries" },
+    { label: "Energy", href: "/?section=industries" },
   ],
   Company: [
     { label: "About Us", href: "/?section=company" },
+    { label: "Group Companies", href: "/?section=business-units" },
     { label: "Technology", href: "/?section=technology" },
     { label: "Leadership", href: "/?section=leadership" },
     { label: "Careers", href: "/?section=careers" },
@@ -24,7 +30,7 @@ const footerLinks = {
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },
-    { label: "Terms of Service", href: "#" },
+    { label: "Terms of Service", href: "/terms-of-service" },
     { label: "Cookie Policy", href: "/cookies-policy" },
   ],
 };
@@ -131,17 +137,17 @@ export default function Footer() {
             className="text-[11px]"
             style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
           >
-            © {year} Chakravega Technologies Private Limited. All Rights Reserved.
+            © {year} {SITE.legalName}. All Rights Reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
-              href="mailto:chakravegatechnologies@gmail.com"
+              href={`mailto:${SITE.email}`}
               className="text-[11px] transition-colors duration-200"
               style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cyan)")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
             >
-              chakravegatechnologies@gmail.com
+              {SITE.email}
             </a>
             <span style={{ color: "var(--text-muted)", fontSize: "10px" }}>|</span>
             <a
