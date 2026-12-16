@@ -62,7 +62,7 @@ export default function CookieBanner() {
           <button
             type="button"
             onClick={customizeCookies}
-            className="inline-flex items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-transparent px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-all duration-200 hover:border-cyan-DEFAULT hover:text-cyan-DEFAULT"
+            className="inline-flex items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-transparent px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-all duration-200 hover:border-cyan hover:text-cyan"
             style={{ fontFamily: "Inter Tight, sans-serif" }}
           >
             Customize
@@ -71,7 +71,7 @@ export default function CookieBanner() {
             type="button"
             onClick={acceptCookies}
             disabled={saving}
-            className="inline-flex items-center justify-center rounded-full bg-cyan-DEFAULT px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-void transition-all duration-200 hover:bg-[#00d4ff] disabled:opacity-60"
+            className="inline-flex items-center justify-center rounded-full bg-cyan px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-void transition-all duration-200 hover:bg-[#00d4ff] disabled:opacity-60"
             style={{ fontFamily: "Inter Tight, sans-serif" }}
           >
             {saving ? "Saving..." : "Accept Cookies"}

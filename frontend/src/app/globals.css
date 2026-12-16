@@ -98,6 +98,13 @@ h1, h2, h3, h4, h5, h6 {
     padding: 0 48px;
   }
 
+  /* tablet: the 768px rules below only kick in under 768px */
+  @media (max-width: 1024px) {
+    .container-wide {
+      padding: 0 32px;
+    }
+  }
+
   .eyebrow {
     font-family: 'Inter Tight', sans-serif;
     font-size: 11px;
