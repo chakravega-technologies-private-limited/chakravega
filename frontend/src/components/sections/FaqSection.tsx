@@ -8,44 +8,34 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="section-padding"
-      style={{ background: "var(--surface)" }}
+      className="section-padding relative"
+      style={{ background: "var(--void)" }}
       aria-labelledby="home-faq-heading"
     >
       <div className="container-wide">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
-          <div>
-            <div className="eyebrow mb-5">Questions</div>
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <span className="pill">08 — Questions</span>
             <h2
               id="home-faq-heading"
-              className="text-3xl lg:text-5xl font-bold tracking-tight max-w-2xl"
-              style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
+              className="display mt-6 text-3xl sm:text-4xl lg:text-5xl"
             >
               What people ask about{" "}
-              <span style={{ color: "var(--cyan)" }}>Chakravega.</span>
+              <span className="gradient-text">Chakravega.</span>
             </h2>
-          </div>
-          <div className="max-w-sm">
-            <p
-              className="text-sm leading-relaxed mb-5"
-              style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-            >
-              Quick answers on the group, its companies and how to work with us. For anything else, the team replies
-              from the contact section above.
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-[var(--text-secondary)]">
+              Quick answers on the group, its companies and how to work with us. For anything else,
+              the team replies from the contact section above.
             </p>
-            <Link
-              href="/?section=contact"
-              className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-              style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
-            >
+            <Link href="/?section=contact" className="btn btn-ghost btn-sm group mt-7">
               Ask a question
-              <ArrowRight size={13} />
+              <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>
           </div>
-        </div>
 
-        <div className="max-w-4xl">
-          <FaqAccordion items={HOME_FAQS} id="home-faq" />
+          <div>
+            <FaqAccordion items={HOME_FAQS} id="home-faq" />
+          </div>
         </div>
       </div>
     </section>

@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import {
-  HardHat,
-  Landmark,
   Building2,
   Factory,
   GraduationCap,
-  Zap,
+  HardHat,
+  Landmark,
   Store,
   Users,
+  Zap,
 } from "lucide-react";
+import { useReveal } from "@/components/useReveal";
 
 const industries = [
   { icon: HardHat, label: "Mining", description: "Subsidence monitoring, safety systems, operational intelligence." },
@@ -24,88 +24,52 @@ const industries = [
 ];
 
 export default function Industries() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll(".reveal").forEach((el, i) => {
-              setTimeout(() => el.classList.add("visible"), i * 70);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const ref = useReveal<HTMLElement>(70);
 
   return (
     <section
       id="industries"
-      className="section-padding"
-      style={{ background: "var(--surface)" }}
-      ref={sectionRef}
+      ref={ref}
+      className="section-padding relative"
+      style={{ background: "var(--void)" }}
     >
       <div className="container-wide">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="eyebrow mb-5 reveal">Industries</div>
-            <h2
-              className="text-3xl lg:text-5xl font-bold tracking-tight reveal delay-100"
-              style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-            >
+            <span className="pill reveal">03 — Industries</span>
+            <h2 className="display reveal delay-100 mt-6 text-3xl sm:text-4xl lg:text-5xl">
               Where We
               <br />
-              <span style={{ color: "var(--cyan)" }}>Create Impact.</span>
+              <span className="gradient-text">Create Impact.</span>
             </h2>
           </div>
-          <p
-            className="max-w-sm text-sm leading-relaxed reveal delay-200"
-            style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-          >
-            Our systems are designed for real-world deployment across sectors where
-            data-driven intelligence produces measurable outcomes.
+          <p className="reveal delay-200 max-w-sm text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            Our systems are designed for real-world deployment across sectors where data-driven
+            intelligence produces measurable outcomes.
           </p>
         </div>
 
         {/* Industry grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px" style={{ background: "rgba(61,90,107,0.15)" }}>
-          {industries.map((industry, i) => (
+        <div className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {industries.map((industry, index) => (
             <div
               key={industry.label}
-              className={`card-enterprise group p-6 lg:p-8 reveal delay-${(i % 4) * 100}`}
-              style={{ background: "var(--void)" }}
+              className="surface-card surface-card-hover reveal group flex flex-col p-6 lg:p-7"
             >
-              <div
-                className="w-10 h-10 flex items-center justify-center mb-5 transition-all duration-300 group-hover:border-cyan-DEFAULT"
-                style={{
-                  border: "1px solid rgba(61,90,107,0.3)",
-                  background: "rgba(13,17,23,0.8)",
-                }}
-              >
-                <industry.icon
-                  size={18}
-                  className="transition-colors duration-300"
-                  style={{ color: "var(--steel)" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cyan)")}
-                />
+              <div className="flex items-start justify-between gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--line)] bg-[rgba(0,194,255,0.06)] text-[var(--cyan)] transition-colors duration-300 group-hover:border-[rgba(0,194,255,0.35)]">
+                  <industry.icon size={17} aria-hidden="true" />
+                </span>
+                <span className="font-tight text-[11px] tracking-[0.2em] text-[var(--text-muted)]">
+                  0{index + 1}
+                </span>
               </div>
 
-              <div
-                className="text-sm font-semibold mb-2 transition-colors duration-300 group-hover:text-cyan-DEFAULT"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
+              <div className="mt-6 font-tight text-[15px] font-semibold text-[var(--cool-white)]">
                 {industry.label}
               </div>
-              <p
-                className="text-xs leading-relaxed"
-                style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
-              >
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
                 {industry.description}
               </p>
             </div>

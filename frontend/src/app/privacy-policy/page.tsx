@@ -50,46 +50,33 @@ export default function PrivacyPolicyPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy", href: "/privacy-policy" }]}
       />
 
-      <section className="section-padding" style={{ background: "var(--surface)" }}>
+      <section className="section-padding relative" style={{ background: "var(--surface)" }}>
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <div className="eyebrow mb-4">Summary</div>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
-                We collect the minimum information required to answer you, keep it confidential, never sell it, and delete
-                it on request.
-              </p>
-            </div>
+          <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
+            <aside className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+              <div className="surface-card p-7 lg:p-8">
+                <span className="pill">Summary</span>
+                <p className="mt-5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                  We collect the minimum information required to answer you, keep it confidential, never sell it, and
+                  delete it on request.
+                </p>
+              </div>
+            </aside>
 
-            <div className="lg:col-span-8 flex flex-col gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+            <div className="flex flex-col gap-4 lg:col-span-8">
               {sections.map((section) => (
-                <article key={section.title} className="p-8" style={{ background: "var(--surface-2)" }}>
-                  <h2
-                    className="text-lg font-bold mb-3"
-                    style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                  >
-                    {section.title}
-                  </h2>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                  >
-                    {section.body}
-                  </p>
+                <article key={section.title} className="surface-card surface-card-hover p-7 lg:p-8">
+                  <h2 className="font-tight text-lg font-bold text-[var(--cool-white)]">{section.title}</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{section.body}</p>
                   {section.items && (
-                    <ul className="mt-4 flex flex-col gap-2">
+                    <ul className="mt-5 flex flex-col gap-2.5">
                       {section.items.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-3 text-sm leading-relaxed"
-                          style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
+                          className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)]"
                         >
                           <span
-                            className="mt-2 inline-block w-1.5 h-1.5 rounded-full flex-shrink-0"
-                            style={{ background: "var(--cyan)" }}
+                            className="mt-2 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--cyan)]"
                             aria-hidden="true"
                           />
                           {item}

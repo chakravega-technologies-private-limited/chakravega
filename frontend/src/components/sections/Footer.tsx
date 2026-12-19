@@ -35,137 +35,126 @@ const footerLinks = {
   ],
 };
 
+const sections = ["Products", "Industries", "Company", "Legal"] as const;
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      style={{ background: "var(--void)", borderTop: "1px solid rgba(61,90,107,0.2)" }}
-      role="contentinfo"
-    >
-      <div className="container-wide py-16 lg:py-20">
-        <div className="flex gap-8 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible sm:pb-0">
-          <div className="min-w-[220px] sm:min-w-0 lg:col-span-2">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="relative w-10 h-10">
+    <footer className="relative overflow-hidden" style={{ background: "var(--void)" }} role="contentinfo">
+      <div className="hairline" />
+      <div
+        className="pointer-events-none absolute -bottom-40 left-1/2 h-[420px] w-[820px] -translate-x-1/2 opacity-60"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(0,194,255,0.10) 0%, transparent 70%)",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="container-wide relative py-16 lg:py-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          {/* Brand */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <span className="relative block h-11 w-11 flex-shrink-0">
                 <Image
                   src="/images/chakravega_logo.png"
                   alt="Chakravega Technologies"
                   fill
                   className="object-contain"
                 />
-              </div>
-              <div>
-                <div
-                  className="font-bold text-sm tracking-[0.08em]"
-                  style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                >
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="font-tight text-sm font-bold tracking-[0.16em] text-[var(--cool-white)]">
                   CHAKRAVEGA
-                </div>
-                <div
-                  className="text-[9px] tracking-[0.15em] uppercase"
-                  style={{ color: "var(--text-muted)", fontFamily: "Inter Tight, sans-serif" }}
-                >
+                </span>
+                <span className="mt-1 font-tight text-[9px] tracking-[0.32em] text-[var(--text-muted)]">
                   TECHNOLOGIES
-                </div>
-              </div>
+                </span>
+              </span>
             </div>
 
-            <p
-              className="text-xs leading-relaxed mb-4 max-w-xs"
-              style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-            >
-              Engineering Intelligence for a Safer and Smarter Future. A deep-tech company originating from India.
+            <p className="mt-6 max-w-sm text-[13px] leading-relaxed text-[var(--text-secondary)]">
+              Engineering Intelligence for a Safer and Smarter Future. A deep-tech company
+              originating from India.
             </p>
 
-            <div
-              className="text-[11px] leading-relaxed mb-6 flex flex-col gap-1"
-              style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-            >
-              <div><strong style={{ color: "var(--cool-white)" }}>CIN:</strong> U62099JH2026PTC028403</div>
-              <div><strong style={{ color: "var(--cool-white)" }}>Regd. Office:</strong> C/O Chinta Devi, Samudih, Japla, Palamau, Jharkhand – 822116</div>
-              <div><strong style={{ color: "var(--cool-white)" }}>Ops. Office:</strong> BIT Sindri, Sindri, Dhanbad, Jharkhand – 828123</div>
+            <div className="mt-7 flex flex-col gap-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
+              <div>
+                <span className="font-semibold text-[var(--text-secondary)]">CIN:</span> {SITE.cin}
+              </div>
+              <div>
+                <span className="font-semibold text-[var(--text-secondary)]">Regd. Office:</span>{" "}
+                C/O Chinta Devi, Samudih, Japla, Palamau, Jharkhand – 822116
+              </div>
+              <div>
+                <span className="font-semibold text-[var(--text-secondary)]">Ops. Office:</span> BIT
+                Sindri, Sindri, Dhanbad, Jharkhand – 828123
+              </div>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-1.5 font-tight text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
               <span
-                className="inline-block w-1.5 h-1.5 rounded-full animate-pulse"
-                style={{ background: "var(--cyan)" }}
+                className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--cyan)]"
+                aria-hidden="true"
               />
-              <span
-                className="text-[10px] tracking-[0.1em] ml-1"
-                style={{ color: "var(--text-muted)", fontFamily: "Inter Tight, sans-serif" }}
-              >
-                INCORPORATED · INDIA
-              </span>
+              Incorporated · India
             </div>
           </div>
 
-          {['Products', 'Industries', 'Company', 'Legal'].map((section) => (
-            <div key={section} className="min-w-[180px] sm:min-w-0">
-              <div
-                className="text-[10px] font-semibold tracking-[0.15em] uppercase mb-5"
-                style={{ color: "var(--text-muted)", fontFamily: "Inter Tight, sans-serif" }}
-              >
-                {section}
+          {/* Link columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
+            {sections.map((section) => (
+              <div key={section}>
+                <div className="font-tight text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                  {section}
+                </div>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {footerLinks[section].map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        className="text-[13px] leading-snug text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--cool-white)]"
+                        target={link.href.startsWith("http") ? "_blank" : undefined}
+                        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="flex flex-col gap-3">
-                {footerLinks[section as keyof typeof footerLinks].map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm transition-colors duration-200"
-                      style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cool-white)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
-                      target={link.href.startsWith("http") ? "_blank" : undefined}
-                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
-        <div className="section-divider mb-8" />
+        <div className="hairline my-10" />
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p
-            className="text-[11px]"
-            style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
-          >
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] text-[var(--text-muted)]">
             © {year} {SITE.legalName}. All Rights Reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <a
               href={`mailto:${SITE.email}`}
-              className="text-[11px] transition-colors duration-200"
-              style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cyan)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+              className="text-[11px] text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--cyan)]"
             >
               {SITE.email}
             </a>
-            <span style={{ color: "var(--text-muted)", fontSize: "10px" }}>|</span>
+            <span className="text-[10px] text-[var(--steel)]" aria-hidden="true">
+              |
+            </span>
             <a
               href="mailto:jhariawatch@chakravega.com"
-              className="text-[11px] transition-colors duration-200"
-              style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cyan)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+              className="text-[11px] text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--cyan)]"
             >
               jhariawatch@chakravega.com
             </a>
-            <span style={{ color: "var(--text-muted)", fontSize: "10px" }}>|</span>
-            <span
-              className="text-[11px]"
-              style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
-            >
-              +91 72092 13003
+            <span className="text-[10px] text-[var(--steel)]" aria-hidden="true">
+              |
             </span>
+            <span className="text-[11px] text-[var(--text-muted)]">+91 72092 13003</span>
           </div>
         </div>
       </div>

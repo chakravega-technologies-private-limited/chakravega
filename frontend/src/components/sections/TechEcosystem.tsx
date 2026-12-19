@@ -1,244 +1,149 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Database, Brain, Cpu, Server, Globe } from "lucide-react";
+import { Brain, Cpu, Database, Globe, Server } from "lucide-react";
+import { useReveal } from "@/components/useReveal";
 
 const flowSteps = [
-  {
-    icon: Database,
-    label: "Data Sources",
-    sub: "Satellite · Sensors · Telemetry · Enterprise",
-  },
-  {
-    icon: Brain,
-    label: "Artificial Intelligence",
-    sub: "Machine Learning · Computer Vision · NLP",
-  },
-  {
-    icon: Cpu,
-    label: "Decision Intelligence",
-    sub: "Risk Models · Prediction Engines · Analytics",
-  },
-  {
-    icon: Server,
-    label: "Enterprise Systems",
-    sub: "APIs · Dashboards · Integration Layer",
-  },
-  {
-    icon: Globe,
-    label: "Human Impact",
-    sub: "Safety · Efficiency · Growth · Outcomes",
-    highlight: true,
-  },
+  { icon: Database, label: "Data Sources", sub: "Satellite · Sensors · Telemetry · Enterprise", highlight: false },
+  { icon: Brain, label: "Artificial Intelligence", sub: "Machine Learning · Computer Vision · NLP", highlight: false },
+  { icon: Cpu, label: "Decision Intelligence", sub: "Risk Models · Prediction Engines · Analytics", highlight: false },
+  { icon: Server, label: "Enterprise Systems", sub: "APIs · Dashboards · Integration Layer", highlight: false },
+  { icon: Globe, label: "Human Impact", sub: "Safety · Efficiency · Growth · Outcomes", highlight: true },
 ];
 
+const method = ["Observe", "Analyze", "Predict", "Act"];
+
 export default function TechEcosystem() {
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const ref = useReveal<HTMLElement>(95);
+  const flowRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(-1);
 
   useEffect(() => {
+    const node = flowRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setActiveStep(flowSteps.length - 1);
+      return;
+    }
+    const timers: number[] = [];
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll(".reveal").forEach((el, i) => {
-              setTimeout(() => el.classList.add("visible"), i * 100);
-            });
-            // Animate steps one by one
-            flowSteps.forEach((_, i) => {
-              setTimeout(() => setActiveStep(i), 800 + i * 300);
-            });
-          }
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        flowSteps.forEach((_, index) => {
+          timers.push(window.setTimeout(() => setActiveStep(index), 500 + index * 280));
         });
+        observer.disconnect();
       },
       { threshold: 0.2 }
     );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
+    observer.observe(node);
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <section
       id="technology"
+      ref={ref}
       className="section-padding relative overflow-hidden"
-      style={{ background: "var(--void)" }}
-      ref={sectionRef}
+      style={{ background: "var(--surface)" }}
     >
-      {/* Background grid */}
-      <div className="grid-overlay opacity-20 absolute inset-0" aria-hidden="true" />
+      <div
+        className="dot-grid absolute inset-0 opacity-30 [mask-image:radial-gradient(80%_60%_at_50%_0%,black,transparent)]"
+        aria-hidden="true"
+      />
 
-      <div className="container-wide relative z-10">
+      <div className="container-wide relative">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-20">
-          <div className="eyebrow mb-5 reveal">Technology Ecosystem</div>
-          <h2
-            className="text-3xl lg:text-5xl font-bold tracking-tight mb-6 reveal delay-100"
-            style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-          >
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="pill reveal">Technology Ecosystem</span>
+          <h2 className="display reveal delay-100 mt-6 text-3xl sm:text-4xl lg:text-5xl">
             How Data Becomes
             <br />
-            <span style={{ color: "var(--cyan)" }}>Intelligence.</span>
+            <span className="gradient-text">Intelligence.</span>
           </h2>
-          <p
-            className="text-sm lg:text-base leading-relaxed reveal delay-200"
-            style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-          >
-            Every platform we build follows the same architectural philosophy:
-            convert raw inputs into high-confidence decisions that drive action.
+          <p className="reveal delay-200 mt-6 text-[15px] leading-relaxed text-[var(--text-secondary)] lg:text-base">
+            Every platform we build follows the same architectural philosophy: convert raw inputs
+            into high-confidence decisions that drive action.
           </p>
         </div>
 
-        {/* Flow diagram — desktop horizontal, mobile vertical */}
-        <div className="hidden lg:flex items-center justify-between gap-0 relative reveal">
-          {/* Background connector line */}
+        {/* Pipeline rail */}
+        <div className="reveal mt-16 hidden lg:block" aria-hidden="true">
           <div
-            className="absolute top-[48px] left-[10%] right-[10%] h-px"
-            style={{ background: "linear-gradient(90deg, transparent, rgba(0,194,255,0.2), transparent)" }}
-            aria-hidden="true"
+            className="h-px w-full"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent, rgba(0,194,255,0.45), rgba(110,123,255,0.45), transparent)",
+            }}
           />
+        </div>
 
-          {flowSteps.map((step, i) => (
-            <div key={step.label} className="flex flex-col items-center flex-1">
-              {/* Node */}
+        {/* Pipeline */}
+        <div ref={flowRef} className="reveal mt-6 grid gap-3 lg:grid-cols-5 lg:gap-4">
+          {flowSteps.map((step, index) => {
+            const isActive = activeStep >= index;
+            return (
               <div
-                className="relative w-24 h-24 flex items-center justify-center mb-6 transition-all duration-700"
+                key={step.label}
+                className="surface-card flex flex-col p-6 transition-all duration-700"
                 style={{
-                  border: activeStep >= i
+                  opacity: isActive ? 1 : 0.42,
+                  borderColor: isActive
                     ? step.highlight
-                      ? "1px solid rgba(0,194,255,0.6)"
-                      : "1px solid rgba(0,194,255,0.3)"
-                    : "1px solid rgba(61,90,107,0.3)",
-                  background: activeStep >= i
-                    ? step.highlight
-                      ? "rgba(0,194,255,0.1)"
-                      : "rgba(0,194,255,0.05)"
-                    : "rgba(13,17,23,0.8)",
-                  boxShadow: activeStep >= i && step.highlight
-                    ? "0 0 40px rgba(0,194,255,0.2)"
-                    : "none",
-                  transform: activeStep >= i ? "scale(1)" : "scale(0.9)",
-                  opacity: activeStep >= i ? 1 : 0.4,
+                      ? "rgba(0,194,255,0.45)"
+                      : "rgba(0,194,255,0.2)"
+                    : undefined,
+                  boxShadow:
+                    isActive && step.highlight
+                      ? "0 24px 70px rgba(0,0,0,0.45), 0 0 50px rgba(0,194,255,0.14)"
+                      : undefined,
                 }}
               >
-                <step.icon
-                  size={28}
-                  style={{
-                    color: activeStep >= i ? "var(--cyan)" : "var(--steel)",
-                    transition: "color 0.5s ease",
-                  }}
-                />
-                {/* Step number */}
-                <div
-                  className="absolute -top-2 -right-2 w-5 h-5 flex items-center justify-center text-[9px] font-bold"
-                  style={{
-                    background: activeStep >= i ? "var(--cyan)" : "var(--steel)",
-                    color: "var(--void)",
-                    fontFamily: "Inter Tight, sans-serif",
-                    transition: "background 0.5s ease",
-                  }}
-                >
-                  {i + 1}
+                <div className="flex items-center justify-between">
+                  <span
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.2)] bg-[rgba(0,194,255,0.07)] transition-colors duration-500"
+                    style={{ color: isActive ? "var(--cyan)" : "var(--steel)" }}
+                  >
+                    <step.icon size={17} aria-hidden="true" />
+                  </span>
+                  <span className="font-tight text-[11px] tracking-[0.2em] text-[var(--text-muted)]">
+                    0{index + 1}
+                  </span>
                 </div>
-              </div>
 
-              <div
-                className="text-center transition-all duration-700"
-                style={{ opacity: activeStep >= i ? 1 : 0.3 }}
-              >
-                <div
-                  className="text-sm font-semibold mb-1"
-                  style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                >
+                <div className="mt-5 font-tight text-sm font-semibold text-[var(--cool-white)]">
                   {step.label}
                 </div>
-                <div
-                  className="text-[10px] leading-relaxed"
-                  style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif", maxWidth: "120px" }}
-                >
+                <div className="mt-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
                   {step.sub}
                 </div>
               </div>
-
-              {/* Arrow connector — not for last */}
-              {i < flowSteps.length - 1 && (
-                <div
-                  className="absolute"
-                  style={{
-                    top: "48px",
-                    left: `calc(${(i / (flowSteps.length - 1)) * 100}% + 60px)`,
-                    color: "var(--steel)",
-                    fontSize: "18px",
-                    opacity: activeStep >= i ? 0.5 : 0.15,
-                    transition: "opacity 0.5s ease",
-                  }}
-                  aria-hidden="true"
-                >
-                  →
-                </div>
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Mobile flow — vertical */}
-        <div className="lg:hidden flex flex-col gap-px" style={{ background: "rgba(61,90,107,0.1)" }}>
-          {flowSteps.map((step, i) => (
-            <div
-              key={step.label}
-              className="flex items-center gap-4 p-6"
-              style={{
-                background: step.highlight ? "rgba(0,194,255,0.04)" : "var(--surface-2)",
-                borderLeft: step.highlight ? "2px solid var(--cyan)" : "2px solid transparent",
-              }}
-            >
-              <div
-                className="w-12 h-12 flex-shrink-0 flex items-center justify-center"
-                style={{
-                  border: "1px solid rgba(0,194,255,0.2)",
-                  background: "rgba(0,194,255,0.05)",
-                }}
-              >
-                <step.icon size={18} style={{ color: "var(--cyan)" }} />
-              </div>
-              <div>
-                <div
-                  className="text-sm font-semibold mb-1"
-                  style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                >
-                  {step.label}
-                </div>
-                <div
-                  className="text-[11px]"
-                  style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
-                >
-                  {step.sub}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Observe → Analyze → Predict → Act */}
-        <div className="mt-24 border-t pt-16" style={{ borderColor: "rgba(61,90,107,0.2)" }}>
-          <div className="eyebrow text-center mb-12 reveal">The Chakravega Method</div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px" style={{ background: "rgba(61,90,107,0.12)" }}>
-            {["Observe", "Analyze", "Predict", "Act"].map((word, i) => (
+        {/* Method */}
+        <div className="mt-20 lg:mt-24">
+          <div className="hairline" />
+          <div className="mt-14 text-center">
+            <span className="pill reveal">The Chakravega Method</span>
+          </div>
+          <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {method.map((word, index) => (
               <div
                 key={word}
-                className={`p-8 lg:p-10 text-center reveal delay-${i * 100}`}
-                style={{ background: "var(--surface-2)" }}
+                className="surface-card surface-card-hover reveal p-7 text-center lg:p-8"
               >
-                <div
-                  className="text-2xl lg:text-4xl font-bold mb-2"
-                  style={{ fontFamily: "Inter Tight, sans-serif", color: i === 3 ? "var(--cyan)" : "var(--cool-white)" }}
-                >
-                  {word}.
+                <div className="font-tight text-2xl font-bold tracking-tight text-[var(--cool-white)] lg:text-3xl">
+                  {word}
+                  <span className="text-[var(--cyan)]">.</span>
                 </div>
-                <div
-                  className="text-[10px] tracking-[0.12em] uppercase"
-                  style={{ color: "var(--text-muted)", fontFamily: "Inter Tight, sans-serif" }}
-                >
-                  Step {i + 1}
+                <div className="mt-2 font-tight text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                  Step {index + 1}
                 </div>
               </div>
             ))}

@@ -188,23 +188,13 @@ function SectionHeading({
   description?: string;
 }) {
   return (
-    <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
+    <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div>
-        <div className="eyebrow mb-4">{eyebrow}</div>
-        <h2
-          className="text-3xl lg:text-4xl font-bold tracking-tight max-w-2xl"
-          style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-        >
-          {title}
-        </h2>
+        <span className="pill">{eyebrow}</span>
+        <h2 className="display mt-5 max-w-2xl text-3xl sm:text-4xl">{title}</h2>
       </div>
       {description && (
-        <p
-          className="max-w-md text-sm leading-relaxed"
-          style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-        >
-          {description}
-        </p>
+        <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">{description}</p>
       )}
     </div>
   );
@@ -243,17 +233,12 @@ export default function JhariaWatchPage() {
           { label: "Languages", value: "हिन्दी + English" },
         ]}
       >
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row">
           <a
             href={company.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[12px] font-semibold tracking-[0.12em] uppercase transition-all duration-300"
-            style={{
-              background: "var(--cyan)",
-              color: "var(--void)",
-              fontFamily: "Inter Tight, sans-serif",
-            }}
+            className="btn btn-primary group"
           >
             Open JhariaWatch
             <ArrowUpRight
@@ -261,15 +246,7 @@ export default function JhariaWatchPage() {
               className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </a>
-          <Link
-            href="/?section=contact"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[12px] font-semibold tracking-[0.12em] uppercase border transition-all duration-300 hover:bg-[rgba(0,194,255,0.08)]"
-            style={{
-              borderColor: "rgba(0,194,255,0.35)",
-              color: "var(--cyan)",
-              fontFamily: "Inter Tight, sans-serif",
-            }}
-          >
+          <Link href="/?section=contact" className="btn btn-ghost">
             Talk to the team
             <ArrowRight size={14} />
           </Link>
@@ -284,70 +261,37 @@ export default function JhariaWatchPage() {
             description="Chakravega was founded in Jharkhand, close enough to the Jharia Coalfield to see what a slow-moving disaster looks like up close."
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
-            <article className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-              <div
-                className="text-[11px] font-semibold tracking-[0.2em] uppercase mb-4"
-                style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
-              >
-                The observation
-              </div>
-              <h3
-                className="text-xl font-bold mb-4"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
+          <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+            <article className="surface-card surface-card-hover p-8 lg:p-10">
+              <span className="eyebrow">The observation</span>
+              <h3 className="mt-5 font-tight text-xl font-bold text-[var(--cool-white)]">
                 A century-old fire nobody can see
               </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 Underground coal fires in the Jharia Coalfield have burned for more than a century. They hollow out the strata
                 beneath homes, roads, railway lines and schools. Subsidence is slow, then sudden — and by the time a crack is
                 visible in a wall, the warning window has usually closed.
               </p>
             </article>
 
-            <article className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-              <div
-                className="text-[11px] font-semibold tracking-[0.2em] uppercase mb-4"
-                style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
-              >
-                The question
-              </div>
-              <h3
-                className="text-xl font-bold mb-4"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
+            <article className="surface-card surface-card-hover p-8 lg:p-10">
+              <span className="eyebrow">The question</span>
+              <h3 className="mt-5 font-tight text-xl font-bold text-[var(--cool-white)]">
                 Can a free satellite become a household warning?
               </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 Radar satellites already pass over Jharia every few days, freely and openly. The engineering question behind
                 JhariaWatch was simple: can that signal be processed, scored and delivered in a form that a family can act on —
                 in the language they think in?
               </p>
             </article>
 
-            <article className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-              <div
-                className="text-[11px] font-semibold tracking-[0.2em] uppercase mb-4"
-                style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
-              >
-                The answer
-              </div>
-              <h3
-                className="text-xl font-bold mb-4"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
+            <article className="surface-card surface-card-hover p-8 lg:p-10">
+              <span className="eyebrow">The answer</span>
+              <h3 className="mt-5 font-tight text-xl font-bold text-[var(--cool-white)]">
                 A warning that arrives before the crack
               </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 JhariaWatch is the working answer: a live platform that tracks localities across the coalfield, publishes their
                 subsidence rates, and alerts the people who asked to be warned — built and operated by Chakravega Technologies as
                 a long-term public-safety commitment.
@@ -365,34 +309,14 @@ export default function JhariaWatchPage() {
             description="Every module of JhariaWatch exists to shorten the distance between a satellite measurement and a household decision."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {capabilities.map((cap) => (
-              <article
-                key={cap.title}
-                className="group p-7 transition-colors duration-300 hover:bg-[#1A2332]"
-                style={{ background: "var(--surface-2)" }}
-              >
-                <div
-                  className="w-10 h-10 flex items-center justify-center mb-5 border"
-                  style={{
-                    borderColor: "rgba(0,194,255,0.25)",
-                    background: "rgba(0,194,255,0.06)",
-                  }}
-                >
-                  <cap.icon size={18} style={{ color: "var(--cyan)" }} aria-hidden="true" />
-                </div>
-                <h3
-                  className="text-base font-bold mb-3"
-                  style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                >
-                  {cap.title}
-                </h3>
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                >
-                  {cap.body}
-                </p>
+              <article key={cap.title} className="surface-card surface-card-hover p-7">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.25)] bg-[rgba(0,194,255,0.06)] text-[var(--cyan)]">
+                  <cap.icon size={18} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-tight text-base font-bold text-[var(--cool-white)]">{cap.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">{cap.body}</p>
               </article>
             ))}
           </div>
@@ -407,51 +331,28 @@ export default function JhariaWatchPage() {
             description="Five disciplined stages, repeated on every orbit. Nothing is hidden behind a black box — each alert can be traced back to the data window that produced it."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
             {pipeline.map((stage) => (
-              <article
-                key={stage.step}
-                className="group p-7 lg:p-8 transition-colors duration-300 hover:bg-[#1A2332]"
-                style={{ background: "var(--surface-2)" }}
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <span
-                    className="text-3xl font-bold leading-none"
-                    style={{ fontFamily: "Inter Tight, sans-serif", color: "rgba(0,194,255,0.35)" }}
-                  >
+              <article key={stage.step} className="surface-card surface-card-hover p-7">
+                <div className="flex items-center justify-between">
+                  <span className="font-tight text-3xl font-bold leading-none text-[rgba(0,194,255,0.35)]">
                     {stage.step}
                   </span>
-                  <stage.icon size={18} style={{ color: "var(--cyan)" }} aria-hidden="true" />
+                  <stage.icon size={18} className="text-[var(--cyan)]" aria-hidden="true" />
                 </div>
-                <h3
-                  className="text-base font-bold mb-3"
-                  style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                >
-                  {stage.title}
-                </h3>
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                >
-                  {stage.body}
-                </p>
+                <h3 className="mt-6 font-tight text-base font-bold text-[var(--cool-white)]">{stage.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">{stage.body}</p>
               </article>
             ))}
           </div>
 
           <div
-            className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4 p-6 border"
-            style={{
-              borderColor: "rgba(0,194,255,0.2)",
-              background: "rgba(0,194,255,0.04)",
-            }}
+            className="surface-card mt-10 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center"
+            style={{ borderColor: "rgba(0,194,255,0.2)", background: "rgba(0,194,255,0.04)" }}
           >
-            <Clock size={20} style={{ color: "var(--cyan)" }} aria-hidden="true" />
-            <p
-              className="text-sm leading-relaxed"
-              style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-            >
-              <strong style={{ color: "var(--cool-white)" }}>Cadence:</strong> Sentinel-1 revisits the Jharia Coalfield
+            <Clock size={20} className="flex-shrink-0 text-[var(--cyan)]" aria-hidden="true" />
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              <strong className="text-[var(--cool-white)]">Cadence:</strong> Sentinel-1 revisits the Jharia Coalfield
               approximately every 6 to 12 days. Each pass extends the time series, sharpens the rate estimate and refreshes the
               risk band shown to residents.
             </p>
@@ -467,35 +368,15 @@ export default function JhariaWatchPage() {
             description="Subsidence is a shared problem, so JhariaWatch is built to be read by the people who live with it and the people responsible for it."
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
             {audiences.map((audience) => (
-              <article
-                key={audience.title}
-                className="flex items-start gap-5 p-8 lg:p-10 transition-colors duration-300 hover:bg-[#1A2332]"
-                style={{ background: "var(--surface-2)" }}
-              >
-                <div
-                  className="flex-shrink-0 w-11 h-11 flex items-center justify-center border"
-                  style={{
-                    borderColor: "rgba(0,194,255,0.25)",
-                    background: "rgba(0,194,255,0.06)",
-                  }}
-                >
-                  <audience.icon size={19} style={{ color: "var(--cyan)" }} aria-hidden="true" />
-                </div>
+              <article key={audience.title} className="surface-card surface-card-hover flex items-start gap-5 p-8 lg:p-10">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.25)] bg-[rgba(0,194,255,0.06)] text-[var(--cyan)]">
+                  <audience.icon size={19} aria-hidden="true" />
+                </span>
                 <div>
-                  <h3
-                    className="text-lg font-bold mb-3"
-                    style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                  >
-                    {audience.title}
-                  </h3>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                  >
-                    {audience.body}
-                  </p>
+                  <h3 className="font-tight text-lg font-bold text-[var(--cool-white)]">{audience.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">{audience.body}</p>
                 </div>
               </article>
             ))}
@@ -511,19 +392,13 @@ export default function JhariaWatchPage() {
             description="JhariaWatch is live today and reachable from any browser. The platform is designed so that the people with the least computing power get the same warning as the people with the most."
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
-            <article className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-              <Globe size={20} style={{ color: "var(--cyan)" }} aria-hidden="true" />
-              <h3
-                className="mt-5 text-lg font-bold mb-3"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
-                Web application
-              </h3>
-              <p
-                className="text-sm leading-relaxed mb-5"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+          <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+            <article className="surface-card surface-card-hover p-8 lg:p-10">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.25)] bg-[rgba(0,194,255,0.06)] text-[var(--cyan)]">
+                <Globe size={19} aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-tight text-lg font-bold text-[var(--cool-white)]">Web application</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 The complete platform — locality risk map, subsidence charts, alerts, emergency guidance, safety advisories
                 and reports — with nothing to install.
               </p>
@@ -531,43 +406,33 @@ export default function JhariaWatchPage() {
                 href={company.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
+                className="group mt-6 inline-flex items-center gap-2 font-tight text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--cyan)] transition-colors duration-200 hover:text-[var(--cool-white)]"
               >
                 jhariawatch.chakravega.com
-                <ArrowUpRight size={13} />
+                <ArrowUpRight
+                  size={13}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </a>
             </article>
 
-            <article className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-              <Smartphone size={20} style={{ color: "var(--cyan)" }} aria-hidden="true" />
-              <h3
-                className="mt-5 text-lg font-bold mb-3"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
-                Android application
-              </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+            <article className="surface-card surface-card-hover p-8 lg:p-10">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.25)] bg-[rgba(0,194,255,0.06)] text-[var(--cyan)]">
+                <Smartphone size={19} aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-tight text-lg font-bold text-[var(--cool-white)]">Android application</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 A mobile build for residents so that a warning reaches the phone in a pocket — not an inbox that is opened
                 once a week. Notification preferences are controlled by the user, locality by locality.
               </p>
             </article>
 
-            <article className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-              <Gauge size={20} style={{ color: "var(--cyan)" }} aria-hidden="true" />
-              <h3
-                className="mt-5 text-lg font-bold mb-3"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
-                Free to check, optional Pro
-              </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+            <article className="surface-card surface-card-hover p-8 lg:p-10">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.25)] bg-[rgba(0,194,255,0.06)] text-[var(--cyan)]">
+                <Gauge size={19} aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-tight text-lg font-bold text-[var(--cool-white)]">Free to check, optional Pro</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 Checking the risk of a locality is free for everyone. Continuous monitoring, detailed reports and
                 subscription alerts are offered through an optional Pro plan that funds the platform.
               </p>
@@ -575,23 +440,20 @@ export default function JhariaWatchPage() {
           </div>
 
           <div
-            className="mt-10 flex items-start gap-4 p-6 border"
+            className="mt-10 flex items-start gap-4 rounded-2xl p-6"
             style={{
-              borderColor: "rgba(255,178,36,0.28)",
+              border: "1px solid rgba(255,178,36,0.28)",
               background: "rgba(255,178,36,0.05)",
             }}
           >
             <AlertTriangle
               size={20}
               style={{ color: "rgb(255,178,36)" }}
-              className="flex-shrink-0 mt-0.5"
+              className="mt-0.5 flex-shrink-0"
               aria-hidden="true"
             />
-            <p
-              className="text-sm leading-relaxed"
-              style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-            >
-              <strong style={{ color: "var(--cool-white)" }}>Independent decision support.</strong> JhariaWatch does not
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              <strong className="text-[var(--cool-white)]">Independent decision support.</strong> JhariaWatch does not
               replace official surveys, mine-management directives or district administration orders. In an emergency,
               always follow the instructions of the authorities and local emergency services first.
             </p>
@@ -607,37 +469,15 @@ export default function JhariaWatchPage() {
             description="The platform improves on every satellite pass. These are the four engineering priorities the team is working through."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+          <div className="grid gap-4 sm:grid-cols-2 lg:gap-6">
             {roadmap.map((item) => (
-              <article
-                key={item.title}
-                className="p-8 lg:p-10 transition-colors duration-300 hover:bg-[#1A2332]"
-                style={{ background: "var(--surface-2)" }}
-              >
-                <div className="flex items-start gap-5">
-                  <div
-                    className="flex-shrink-0 w-11 h-11 flex items-center justify-center border"
-                    style={{
-                      borderColor: "rgba(0,194,255,0.25)",
-                      background: "rgba(0,194,255,0.06)",
-                    }}
-                  >
-                    <item.icon size={19} style={{ color: "var(--cyan)" }} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3
-                      className="text-lg font-bold mb-3"
-                      style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                    >
-                      {item.title}
-                    </h3>
-                    <p
-                      className="text-sm leading-relaxed"
-                      style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                    >
-                      {item.body}
-                    </p>
-                  </div>
+              <article key={item.title} className="surface-card surface-card-hover flex items-start gap-5 p-8 lg:p-10">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.25)] bg-[rgba(0,194,255,0.06)] text-[var(--cyan)]">
+                  <item.icon size={19} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-tight text-lg font-bold text-[var(--cool-white)]">{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
                 </div>
               </article>
             ))}
@@ -647,43 +487,29 @@ export default function JhariaWatchPage() {
       {/* TRUST & GOVERNANCE */}
       <section id="trust" className="section-padding" style={{ background: "var(--surface)" }}>
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-            <div>
-              <div className="eyebrow mb-4">Governance & trust</div>
-              <h2
-                className="text-3xl lg:text-4xl font-bold tracking-tight mb-6"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
+          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="lg:sticky lg:top-28">
+              <span className="pill">Governance &amp; trust</span>
+              <h2 className="display mt-6 text-3xl sm:text-4xl">
                 A warning is only useful if people believe it.
               </h2>
-              <p
-                className="text-sm lg:text-base leading-relaxed mb-8"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+              <p className="mt-5 text-sm leading-relaxed text-[var(--text-secondary)] lg:text-base">
                 Safety claims carry a duty of honesty. JhariaWatch is governed by the same transparency commitments that bind
                 every Chakravega company: publish the inputs, show the reasoning, protect the people who trust the output.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  href="/transparency"
-                  className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                  style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
-                >
+              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+                <Link href="/transparency" className="btn btn-ghost btn-sm">
                   Transparency commitments
                   <ArrowRight size={13} />
                 </Link>
-                <Link
-                  href="/investors"
-                  className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                  style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
-                >
+                <Link href="/investors" className="btn btn-ghost btn-sm">
                   Investor relations
                   <ArrowRight size={13} />
                 </Link>
               </div>
             </div>
 
-            <ul className="flex flex-col gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+            <ul className="flex flex-col gap-3">
               {[
                 {
                   title: "Open inputs",
@@ -702,27 +528,14 @@ export default function JhariaWatchPage() {
                   body: "The platform supports decisions made by people. It never issues evacuation orders and never claims to replace the authorities.",
                 },
               ].map((item) => (
-                <li key={item.title} className="p-6 lg:p-7" style={{ background: "var(--surface-2)" }}>
-                  <div className="flex items-start gap-4">
-                    <span
-                      className="mt-2 inline-block w-1.5 h-1.5 rounded-full flex-shrink-0"
-                      style={{ background: "var(--cyan)" }}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h3
-                        className="text-base font-bold mb-2"
-                        style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                      >
-                        {item.title}
-                      </h3>
-                      <p
-                        className="text-sm leading-relaxed"
-                        style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                      >
-                        {item.body}
-                      </p>
-                    </div>
+                <li key={item.title} className="surface-card flex items-start gap-4 p-6 lg:p-7">
+                  <span
+                    className="mt-2 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--cyan)]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h3 className="font-tight text-base font-bold text-[var(--cool-white)]">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
                   </div>
                 </li>
               ))}
@@ -749,36 +562,23 @@ export default function JhariaWatchPage() {
         className="relative overflow-hidden"
         style={{ background: "var(--surface)", borderTop: "1px solid rgba(61,90,107,0.2)" }}
       >
-        <div className="absolute inset-0 grid-overlay opacity-30" aria-hidden="true" />
+        <div className="dot-grid absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="container-wide relative py-20 lg:py-28">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <div className="eyebrow mb-4">See it live</div>
-              <h2
-                className="text-3xl lg:text-4xl font-bold tracking-tight mb-4"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
-                Check the ground beneath any Jharia locality.
-              </h2>
-              <p
-                className="text-sm lg:text-base leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+              <span className="pill">See it live</span>
+              <h2 className="display mt-6 text-3xl sm:text-4xl">Check the ground beneath any Jharia locality.</h2>
+              <p className="mt-5 text-sm leading-relaxed text-[var(--text-secondary)] lg:text-base">
                 JhariaWatch is live, bilingual and free to try. Open the platform, look up a locality, and see the subsidence
                 picture for yourself.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={company.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[12px] font-semibold tracking-[0.12em] uppercase transition-all duration-300"
-                style={{
-                  background: "var(--cyan)",
-                  color: "var(--void)",
-                  fontFamily: "Inter Tight, sans-serif",
-                }}
+                className="btn btn-primary group"
               >
                 Open JhariaWatch
                 <ArrowUpRight
@@ -786,17 +586,9 @@ export default function JhariaWatchPage() {
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </a>
-              <Link
-                href="/?section=business-units"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[12px] font-semibold tracking-[0.12em] uppercase border transition-all duration-300 hover:bg-[rgba(0,194,255,0.08)]"
-                style={{
-                  borderColor: "rgba(0,194,255,0.35)",
-                  color: "var(--cyan)",
-                  fontFamily: "Inter Tight, sans-serif",
-                }}
-              >
+              <Link href="/?section=business-units" className="btn btn-ghost group">
                 Back to group companies
-                <ArrowRight size={14} />
+                <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>

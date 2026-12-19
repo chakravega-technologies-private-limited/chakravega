@@ -37,33 +37,23 @@ export default function InvestorsPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Investors", href: "/investors" }]}
       />
 
-      <section className="section-padding" style={{ background: "var(--surface)" }}>
+      <section className="section-padding relative" style={{ background: "var(--surface)" }}>
         <div className="container-wide">
-          <div className="eyebrow mb-4">Corporate details</div>
-          <h2
-            className="text-2xl lg:text-3xl font-bold tracking-tight mb-10"
-            style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-          >
-            Registered identity
-          </h2>
+          <span className="pill">Corporate details</span>
+          <h2 className="display mt-6 max-w-2xl text-3xl sm:text-4xl">Registered identity</h2>
 
-          <dl className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+          <dl className="mt-12 grid gap-3 sm:grid-cols-2 lg:gap-4">
             {facts.map((fact) => (
-              <div key={fact.label} className="p-6 lg:p-7" style={{ background: "var(--surface-2)" }}>
-                <dt
-                  className="text-[10px] font-semibold tracking-[0.15em] uppercase mb-2"
-                  style={{ color: "var(--text-muted)", fontFamily: "Inter Tight, sans-serif" }}
-                >
+              <div key={fact.label} className="surface-card surface-card-hover p-6 lg:p-7">
+                <dt className="font-tight text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
                   {fact.label}
                 </dt>
                 <dd
-                  className="text-sm font-medium"
-                  style={{
-                    color: fact.label.startsWith("Corporate Identity") ? "var(--cyan)" : "var(--cool-white)",
-                    fontFamily: fact.label.startsWith("Corporate Identity")
-                      ? "ui-monospace, SFMono-Regular, Menlo, monospace"
-                      : "Inter, sans-serif",
-                  }}
+                  className={
+                    fact.label.startsWith("Corporate Identity")
+                      ? "mt-2 font-mono text-sm font-medium text-[var(--cyan)]"
+                      : "mt-2 text-sm font-medium text-[var(--cool-white)]"
+                  }
                 >
                   {fact.value}
                 </dd>
@@ -72,74 +62,57 @@ export default function InvestorsPage() {
           </dl>
         </div>
       </section>
-      <section className="section-padding" style={{ background: "var(--void)" }}>
+      <section className="section-padding relative" style={{ background: "var(--void)" }}>
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
-            <div className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-              <Mail size={20} style={{ color: "var(--cyan)" }} aria-hidden="true" />
-              <h2
-                className="mt-5 text-xl font-bold mb-3"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
-                Investor & corporate enquiries
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+            <div className="surface-card p-8 lg:p-10">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.2)] bg-[rgba(0,194,255,0.07)] text-[var(--cyan)]">
+                <Mail size={18} aria-hidden="true" />
+              </span>
+              <h2 className="mt-5 font-tight text-xl font-bold text-[var(--cool-white)]">
+                Investor &amp; corporate enquiries
               </h2>
-              <p
-                className="text-sm leading-relaxed mb-5"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 All investor correspondence is handled through the corporate email address below. Please include your
                 organisation, the entity you are representing and the nature of your enquiry.
               </p>
               <a
                 href={`mailto:${SITE.email}`}
-                className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
+                className="group mt-6 inline-flex items-center gap-2 font-tight text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--cyan)] transition-colors duration-200 hover:text-[var(--cool-white)]"
               >
                 {SITE.email}
-                <ArrowRight size={13} />
+                <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </a>
-              <p className="mt-4 text-xs" style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}>
-                Phone: {SITE.phone}
-              </p>
+              <p className="mt-4 text-xs text-[var(--text-muted)]">Phone: {SITE.phone}</p>
             </div>
 
-            <div className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-              <h2
-                className="text-xl font-bold mb-4"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
-                Related disclosures
-              </h2>
-              <div className="flex flex-col gap-3">
+            <div className="surface-card p-8 lg:p-10">
+              <h2 className="font-tight text-xl font-bold text-[var(--cool-white)]">Related disclosures</h2>
+              <div className="hairline my-6" />
+              <div className="flex flex-col items-start gap-4">
                 <Link
                   href="/transparency"
-                  className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                  style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
+                  className="group inline-flex items-center gap-2 font-tight text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--cyan)] transition-colors duration-200 hover:text-[var(--cool-white)]"
                 >
                   Transparency &amp; governance
-                  <ArrowRight size={13} />
+                  <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/reports"
-                  className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                  style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
+                  className="group inline-flex items-center gap-2 font-tight text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--cyan)] transition-colors duration-200 hover:text-[var(--cool-white)]"
                 >
                   Reports &amp; filings
-                  <ArrowRight size={13} />
+                  <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/products/jhariawatch"
-                  className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                  style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
+                  className="group inline-flex items-center gap-2 font-tight text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--cyan)] transition-colors duration-200 hover:text-[var(--cool-white)]"
                 >
                   JhariaWatch company profile
-                  <ArrowRight size={13} />
+                  <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
               </div>
-              <p
-                className="mt-6 text-xs leading-relaxed"
-                style={{ color: "var(--text-muted)", fontFamily: "Inter, sans-serif" }}
-              >
+              <p className="mt-7 text-xs leading-relaxed text-[var(--text-muted)]">
                 Chakravega Technologies Private Limited is a privately held company. Nothing on this page constitutes an
                 offer to sell or a solicitation to buy securities.
               </p>

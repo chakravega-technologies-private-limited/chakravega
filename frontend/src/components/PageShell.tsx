@@ -9,7 +9,7 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-      <main id="main" className="pt-16 lg:pt-[70px]">
+      <main id="main" className="pt-[68px] lg:pt-[80px]">
         {children}
       </main>
       <Footer />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
@@ -22,40 +22,41 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navigateToSection = (id: string) => (e?: React.MouseEvent) => {
-    e?.preventDefault();
-    // Use query param so navigation is client-side and URL doesn't include a hash
+  // Query param keeps navigation client-side and the URL free of hashes.
+  const goToSection = (id: string) => (event?: React.MouseEvent) => {
+    event?.preventDefault();
     router.push(`/?section=${encodeURIComponent(id)}`);
+    setMobileOpen(false);
+  };
+
+  const goHome = (event: React.MouseEvent) => {
+    event.preventDefault();
+    router.push("/");
     setMobileOpen(false);
   };
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "glass-surface border-b border-[rgba(61,90,107,0.2)]"
-          : "bg-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="container-wide flex items-center justify-between h-16 lg:h-[70px]">
+      <div
+        className={`mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-3 rounded-2xl px-4 transition-all duration-500 sm:px-5 lg:h-16 ${
+          scrolled || mobileOpen
+            ? "border border-[var(--line)] bg-[rgba(10,15,22,0.82)] shadow-[0_18px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+            : "border border-transparent"
+        }`}
+      >
         {/* Logo */}
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            router.push("/");
-          }}
-          className="flex items-center gap-2 group min-w-0"
-          aria-label="Chakravega Technologies Home"
-        >
-          <div className="relative w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex-shrink-0">
+        <a href="/" onClick={goHome} className="flex items-center gap-2.5" aria-label="Chakravega Technologies Home">
+          <span className="relative block h-9 w-9 flex-shrink-0 lg:h-10 lg:w-10">
             <Image
               src="/images/chakravega_logo.png"
               alt="Chakravega Technologies"
@@ -63,37 +64,25 @@ export default function Navbar() {
               className="object-contain"
               priority
             />
-          </div>
-          <div className="hidden lg:flex flex-col min-w-0">
-            <span
-              className="block truncate font-tight font-700 text-sm tracking-[0.08em] text-cool-white"
-              style={{ fontFamily: "Inter Tight, sans-serif", fontWeight: 700, letterSpacing: "0.08em" }}
-            >
+          </span>
+          <span className="hidden flex-col leading-none lg:flex">
+            <span className="font-tight text-[13px] font-bold tracking-[0.16em] text-[var(--cool-white)]">
               CHAKRAVEGA
             </span>
-            <div
-              className="text-[9px] tracking-[0.15em] uppercase truncate"
-              style={{ color: "var(--text-muted)", letterSpacing: "0.15em", fontFamily: "Inter Tight, sans-serif" }}
-            >
+            <span className="mt-1 font-tight text-[9px] tracking-[0.32em] text-[var(--text-muted)]">
               TECHNOLOGIES
-            </div>
-          </div>
+            </span>
+          </span>
         </a>
 
-        {/* Center nav — desktop */}
-        <div className="hidden lg:flex items-center gap-1">
+        {/* Desktop links */}
+        <div className="hidden items-center gap-0.5 lg:flex">
           {navLinks.map((link) =>
             link.href ? (
               <Link
                 key={link.label}
                 href={link.href}
-                className="px-3 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200"
-                style={{
-                  color: "var(--text-secondary)",
-                  fontFamily: "Inter, sans-serif",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cyan)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+                className="rounded-full px-3.5 py-2 text-[13px] font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:bg-white/[0.06] hover:text-[var(--cool-white)]"
               >
                 {link.label}
               </Link>
@@ -101,14 +90,8 @@ export default function Navbar() {
               <a
                 key={link.label}
                 href={`/?section=${link.id}`}
-                onClick={navigateToSection(link.id ?? "")}
-                className="px-3 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200"
-                style={{
-                  color: "var(--text-secondary)",
-                  fontFamily: "Inter, sans-serif",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cool-white)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+                onClick={goToSection(link.id ?? "")}
+                className="rounded-full px-3.5 py-2 text-[13px] font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:bg-white/[0.06] hover:text-[var(--cool-white)]"
               >
                 {link.label}
               </a>
@@ -116,60 +99,36 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Right CTA — desktop */}
-        <div className="hidden lg:flex items-center gap-4">
-          <a
-            href="/?section=contact"
-            onClick={navigateToSection("contact")}
-            className="px-5 py-2.5 text-[12px] font-semibold tracking-[0.08em] uppercase transition-all duration-300 border border-cyan-DEFAULT text-cyan-DEFAULT hover:bg-cyan-DEFAULT hover:text-void"
-            style={{
-              fontFamily: "Inter Tight, sans-serif",
-              borderColor: "var(--cyan)",
-              color: "var(--cyan)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "var(--cyan)";
-              e.currentTarget.style.color = "var(--void)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "transparent";
-              e.currentTarget.style.color = "var(--cyan)";
-            }}
-          >
+        {/* Desktop CTA */}
+        <div className="hidden lg:flex">
+          <a href="/?section=contact" onClick={goToSection("contact")} className="btn btn-primary btn-sm">
             Schedule Consultation
           </a>
         </div>
 
-        {/* Mobile hamburger */}
+        {/* Mobile toggle */}
         <button
-          className="lg:hidden p-2"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle mobile menu"
-          style={{ color: "var(--cool-white)" }}
+          type="button"
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--cool-white)] transition-colors duration-200 hover:border-[rgba(0,194,255,0.45)] lg:hidden"
         >
-          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile sheet */}
       {mobileOpen && (
-        <div
-          className="lg:hidden glass-surface border-t"
-          style={{ borderColor: "rgba(61,90,107,0.2)" }}
-        >
-          <div className="container-wide py-6 flex flex-col gap-1">
+        <div className="mx-auto mt-2 max-w-[1320px] rounded-2xl border border-[var(--line)] bg-[rgba(10,15,22,0.96)] p-2 shadow-[0_30px_80px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:hidden">
+          <div className="flex flex-col">
             {navLinks.map((link) =>
               link.href ? (
                 <Link
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-3 text-[14px] font-medium transition-colors border-b"
-                  style={{
-                    color: "var(--cyan)",
-                    borderColor: "rgba(61,90,107,0.15)",
-                    fontFamily: "Inter, sans-serif",
-                  }}
+                  className="rounded-xl px-4 py-3 text-[15px] font-medium text-[var(--cool-white)] transition-colors duration-200 hover:bg-white/[0.05]"
                 >
                   {link.label}
                 </Link>
@@ -177,13 +136,8 @@ export default function Navbar() {
                 <a
                   key={link.label}
                   href={`/?section=${link.id}`}
-                  onClick={navigateToSection(link.id ?? "")}
-                  className="py-3 text-[14px] font-medium transition-colors border-b"
-                  style={{
-                    color: "var(--text-secondary)",
-                    borderColor: "rgba(61,90,107,0.15)",
-                    fontFamily: "Inter, sans-serif",
-                  }}
+                  onClick={goToSection(link.id ?? "")}
+                  className="rounded-xl px-4 py-3 text-[15px] font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:bg-white/[0.05] hover:text-[var(--cool-white)]"
                 >
                   {link.label}
                 </a>
@@ -191,13 +145,8 @@ export default function Navbar() {
             )}
             <a
               href="/?section=contact"
-              onClick={navigateToSection("contact")}
-              className="mt-4 py-3 text-center text-[12px] font-semibold tracking-[0.08em] uppercase border"
-              style={{
-                borderColor: "var(--cyan)",
-                color: "var(--cyan)",
-                fontFamily: "Inter Tight, sans-serif",
-              }}
+              onClick={goToSection("contact")}
+              className="btn btn-primary mt-2 w-full"
             >
               Schedule Consultation
             </a>

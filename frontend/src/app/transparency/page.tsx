@@ -62,39 +62,34 @@ export default function TransparencyPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Transparency", href: "/transparency" }]}
       />
 
-      <section className="section-padding" style={{ background: "var(--surface)" }}>
+      <section className="section-padding relative" style={{ background: "var(--surface)" }}>
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <div className="eyebrow mb-4">Corporate identity</div>
-              <h2
-                className="text-2xl lg:text-3xl font-bold tracking-tight"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
+              <span className="pill">Corporate identity</span>
+              <h2 className="display mt-6 max-w-lg text-3xl sm:text-4xl">
                 Who we are, on the record.
               </h2>
             </div>
 
-            <dl className="lg:col-span-7 flex flex-col gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+            <dl className="flex flex-col gap-3 lg:col-span-7">
               {identity.map((row) => (
-                <div key={row.label} className="p-6" style={{ background: "var(--surface-2)" }}>
-                  <dt
-                    className="text-[10px] font-semibold tracking-[0.15em] uppercase mb-2"
-                    style={{ color: "var(--text-muted)", fontFamily: "Inter Tight, sans-serif" }}
-                  >
+                <div key={row.label} className="surface-card p-6 lg:p-7">
+                  <dt className="font-tight text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
                     {row.label}
                   </dt>
                   <dd
-                    className="text-sm leading-relaxed"
-                    style={{
-                      color: row.mono ? "var(--cyan)" : "var(--cool-white)",
-                      fontFamily: row.mono
-                        ? "ui-monospace, SFMono-Regular, Menlo, monospace"
-                        : "Inter, sans-serif",
-                    }}
+                    className={
+                      row.mono
+                        ? "mt-2 font-mono text-sm leading-relaxed text-[var(--cyan)]"
+                        : "mt-2 text-sm leading-relaxed text-[var(--cool-white)]"
+                    }
                   >
                     {row.mail ? (
-                      <a href={`mailto:${row.value}`} className="hover:underline">
+                      <a
+                        href={`mailto:${row.value}`}
+                        className="text-[var(--cyan)] transition-colors duration-200 hover:text-[var(--cool-white)]"
+                      >
                         {row.value}
                       </a>
                     ) : (
@@ -107,59 +102,41 @@ export default function TransparencyPage() {
           </div>
         </div>
       </section>
-      <section className="section-padding" style={{ background: "var(--void)" }}>
+      <section className="section-padding relative" style={{ background: "var(--void)" }}>
         <div className="container-wide">
-          <div className="eyebrow mb-4">Group structure</div>
-          <h2
-            className="text-2xl lg:text-3xl font-bold tracking-tight mb-8 max-w-2xl"
-            style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-          >
+          <span className="pill">Group structure</span>
+          <h2 className="display mt-6 max-w-2xl text-3xl sm:text-4xl">
             An engineering holding company built around focused business units.
           </h2>
-          <p
-            className="max-w-3xl text-sm lg:text-base leading-relaxed mb-10"
-            style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-          >
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] lg:text-base">
             Chakravega Technologies is structured as an engineering and industrial holding company, in the tradition of
             diversified Indian industrial groups, with each business unit operating in a distinct high-impact domain.
             Today the group operates {COMPANIES.length} companies.
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
+          <div className="mt-12 grid gap-4 lg:grid-cols-2 lg:gap-6">
             {COMPANIES.map((company) => (
-              <article key={company.slug} className="p-8 lg:p-10" style={{ background: "var(--surface-2)" }}>
-                <div className="eyebrow mb-3">{company.category}</div>
-                <h3
-                  className="text-xl font-bold mb-3"
-                  style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-                >
-                  {company.name}
-                </h3>
-                <p
-                  className="text-sm leading-relaxed mb-6"
-                  style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                >
-                  {company.description}
-                </p>
+              <article key={company.slug} className="surface-card surface-card-hover p-8 lg:p-10">
+                <span className="eyebrow">{company.category}</span>
+                <h3 className="mt-4 font-tight text-xl font-bold text-[var(--cool-white)]">{company.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{company.description}</p>
                 {company.path ? (
                   <Link
                     href={company.path}
-                    className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                    style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
+                    className="group mt-6 inline-flex items-center gap-2 font-tight text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--cyan)] transition-colors duration-200 hover:text-[var(--cool-white)]"
                   >
                     Company profile
-                    <ArrowRight size={13} />
+                    <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                 ) : (
                   <a
                     href={company.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 hover:text-[var(--cool-white)]"
-                    style={{ color: "var(--cyan)", fontFamily: "Inter Tight, sans-serif" }}
+                    className="group mt-6 inline-flex items-center gap-2 font-tight text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--cyan)] transition-colors duration-200 hover:text-[var(--cool-white)]"
                   >
                     Visit website
-                    <ArrowRight size={13} />
+                    <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
                   </a>
                 )}
               </article>
@@ -168,31 +145,25 @@ export default function TransparencyPage() {
         </div>
       </section>
 
-      <section className="section-padding" style={{ background: "var(--surface)" }}>
+      <section className="section-padding relative" style={{ background: "var(--surface)" }}>
         <div className="container-wide">
-          <div className="eyebrow mb-4">Governance commitments</div>
-          <h2
-            className="text-2xl lg:text-3xl font-bold tracking-tight mb-10 max-w-2xl"
-            style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-          >
+          <span className="pill">Governance commitments</span>
+          <h2 className="display mt-6 max-w-2xl text-3xl sm:text-4xl">
             Four commitments that apply to every company we operate.
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px" style={{ background: "rgba(61,90,107,0.2)" }}>
-            {pillars.map((pillar) => (
-              <article key={pillar.title} className="p-8" style={{ background: "var(--surface-2)" }}>
-                <h3
-                  className="text-base font-bold mb-3"
-                  style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-6">
+            {pillars.map((pillar, index) => (
+              <article key={pillar.title} className="surface-card surface-card-hover relative overflow-hidden p-8">
+                <span
+                  className="pointer-events-none absolute right-7 top-6 font-tight text-[11px] font-semibold tracking-[0.18em] text-[var(--text-muted)]"
+                  aria-hidden="true"
                 >
-                  {pillar.title}
-                </h3>
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-                >
-                  {pillar.body}
-                </p>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="pill-dot inline-block" aria-hidden="true" />
+                <h3 className="mt-5 font-tight text-base font-bold text-[var(--cool-white)]">{pillar.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{pillar.body}</p>
               </article>
             ))}
           </div>

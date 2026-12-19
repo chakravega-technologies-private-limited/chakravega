@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowDown } from "lucide-react";
+import { ArrowRight, Satellite } from "lucide-react";
+import { SITE } from "@/lib/site";
+import { useReveal } from "@/components/useReveal";
 
 const metrics = [
   { value: 2, suffix: "", label: "Group Companies" },
@@ -11,286 +13,204 @@ const metrics = [
   { value: 5, suffix: "", label: "Future Technologies" },
 ];
 
-function NeuralCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animRef = useRef<number>(0);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener("resize", resize);
-
-    // Nodes
-    const nodeCount = Math.min(55, Math.floor((width * height) / 20000));
-    const nodes: {
-      x: number; y: number;
-      vx: number; vy: number;
-      r: number; pulse: number;
-    }[] = Array.from({ length: nodeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      r: Math.random() * 2 + 1,
-      pulse: Math.random() * Math.PI * 2,
-    }));
-
-    let frame = 0;
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      frame++;
-
-      nodes.forEach((n) => {
-        n.x += n.vx;
-        n.y += n.vy;
-        n.pulse += 0.02;
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-      });
-
-      // Draw connections
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 180;
-          if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.35;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(0, 194, 255, ${alpha})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Draw nodes
-      nodes.forEach((n) => {
-        const glow = 0.6 + 0.4 * Math.sin(n.pulse);
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 194, 255, ${glow * 0.8})`;
-        ctx.fill();
-
-        // Inner glow
-        const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 4);
-        grad.addColorStop(0, `rgba(0, 194, 255, ${glow * 0.15})`);
-        grad.addColorStop(1, "rgba(0, 194, 255, 0)");
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r * 4, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-      });
-
-      animRef.current = requestAnimationFrame(draw);
-    };
-    draw();
-
-    return () => {
-      cancelAnimationFrame(animRef.current);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full"
-      style={{ opacity: 0.45 }}
-      aria-hidden="true"
-    />
-  );
-}
+const riskFeed = [
+  { locality: "Bastacola", band: "High", width: 92, tone: "#FF6B4A" },
+  { locality: "Alkusa", band: "High", width: 84, tone: "#FF6B4A" },
+  { locality: "Ena Colliery", band: "Moderate", width: 61, tone: "#FFC24A" },
+  { locality: "Bera-Dobari", band: "Moderate", width: 48, tone: "#FFC24A" },
+];
 
 function MetricCounter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setCount(value);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          let start = 0;
-          const step = () => {
-            start += Math.ceil(value / 30);
-            if (start >= value) {
-              setCount(value);
-              return;
-            }
-            setCount(start);
-            requestAnimationFrame(step);
-          };
+        if (!entry.isIntersecting) return;
+        let current = 0;
+        const step = () => {
+          current += Math.ceil(value / 30);
+          if (current >= value) {
+            setCount(value);
+            return;
+          }
+          setCount(current);
           requestAnimationFrame(step);
-          observer.disconnect();
-        }
+        };
+        requestAnimationFrame(step);
+        observer.disconnect();
       },
-      { threshold: 0.5 }
+      { threshold: 0.4 }
     );
-    if (ref.current) observer.observe(ref.current);
+    observer.observe(node);
     return () => observer.disconnect();
   }, [value]);
 
   return (
-    <div ref={ref} className="text-center">
-      <div
-        className="font-tight text-2xl sm:text-3xl lg:text-4xl font-bold mb-1"
-        style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cyan)" }}
-      >
-        {count}
-        {suffix}
+    <div ref={ref}>
+      <div className="display text-[2rem] lg:text-[2.4rem]">
+        <span className="gradient-text">
+          {count}
+          {suffix}
+        </span>
       </div>
-      <div
-        className="text-[10px] sm:text-[11px] tracking-[0.12em] uppercase"
-        style={{ color: "var(--text-secondary)", fontFamily: "Inter Tight, sans-serif" }}
-      >
+      <div className="mt-1.5 font-tight text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
         {label}
       </div>
     </div>
   );
 }
 
+/** Illustrative JhariaWatch risk feed — pure CSS/SVG, no data dependency. */
+function RiskPanel() {
+  return (
+    <div
+      className="surface-card overflow-hidden"
+      role="img"
+      aria-label="Illustrative JhariaWatch risk feed with high subsidence risk for Bastacola and Alkusa"
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-4">
+        <span className="flex items-center gap-2.5">
+          <span className="pulse-ring relative inline-block h-2 w-2 rounded-full bg-[var(--cyan)]" aria-hidden="true" />
+          <span className="font-tight text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--cool-white)]">
+            JhariaWatch · Risk feed
+          </span>
+        </span>
+        <span className="hidden items-center gap-1.5 rounded-full border border-[var(--line)] px-2.5 py-1 font-tight text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)] sm:inline-flex">
+          <Satellite size={11} aria-hidden="true" />
+          Sentinel-1 SAR
+        </span>
+      </div>
+
+      <div className="relative overflow-hidden px-5 py-6">
+        <div className="scan-line" aria-hidden="true" />
+        <div className="relative flex flex-col gap-5">
+          {riskFeed.map((row, index) => (
+            <div key={row.locality} className="flex items-center gap-4">
+              <span className="w-24 shrink-0 text-[12px] text-[var(--text-secondary)] sm:w-28">
+                {row.locality}
+              </span>
+              <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.07]">
+                <span
+                  className="bar-grow absolute inset-y-0 left-0 rounded-full"
+                  style={{
+                    width: `${row.width}%`,
+                    background: `linear-gradient(90deg, ${row.tone}55, ${row.tone})`,
+                    animationDelay: `${index * 140}ms`,
+                  }}
+                />
+              </span>
+              <span
+                className="w-16 shrink-0 text-right font-tight text-[10px] font-semibold uppercase tracking-[0.12em]"
+                style={{ color: row.tone }}
+              >
+                {row.band}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="hairline" />
+      <div className="flex items-center justify-between gap-3 px-5 py-4 font-tight text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+        <span>Locality-level early warning</span>
+        <span className="text-[var(--text-secondary)]">हिन्दी + English</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Hero() {
+  const ref = useReveal<HTMLElement>(110);
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between overflow-hidden"
+      ref={ref}
+      className="relative isolate overflow-hidden"
       style={{ background: "var(--void)" }}
       aria-label="Hero Section"
     >
-      {/* Animated neural network background */}
-      <NeuralCanvas />
-
-      {/* Grid overlay */}
-      <div className="grid-overlay" aria-hidden="true" />
-
-      {/* Radial vignette */}
+      <div className="aurora" aria-hidden="true" />
       <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 40%, transparent 0%, rgba(8,11,16,0.6) 70%, rgba(8,11,16,0.98) 100%)",
-        }}
+        className="dot-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(75%_65%_at_50%_30%,black,transparent)]"
         aria-hidden="true"
       />
 
-      {/* Cyan accent light top */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at top, rgba(0,194,255,0.08) 0%, transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 pb-14 pt-24 sm:px-8 lg:px-12 lg:pb-16 lg:pt-32">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          {/* Copy */}
+          <div>
+            <span className="pill reveal">
+              <span className="pill-dot" aria-hidden="true" />
+              Deep-tech group · Jharkhand, India
+            </span>
 
-      {/* Main content */}
-      <div className="relative z-10 flex-1 flex items-center">
-        <div className="container-wide w-full pt-20 pb-10 lg:pt-0 lg:pb-0">
-          <div className="max-w-4xl">
-            {/* Headline */}
-            <h1
-              className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight mb-6 sm:mb-8"
-              style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-            >
+            <h1 className="display reveal delay-100 mt-6 text-[2.6rem] sm:text-6xl lg:text-[4.2rem]">
               Engineering Intelligence
               <br />
-              <span style={{ color: "var(--cyan)" }}>
-                for a Safer and
-              </span>
-              <br />
-              Smarter Future.
+              <span className="gradient-text">for a Safer and Smarter Future.</span>
             </h1>
 
-            {/* Subheadline */}
-            <p
-              className="text-sm sm:text-base lg:text-lg max-w-2xl mb-8 sm:mb-12 leading-relaxed"
-              style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-            >
+            <p className="reveal delay-200 mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] lg:text-lg">
               Chakravega Technologies is an Indian deep-tech group that builds companies for
               high-stakes problems. Our flagship,{" "}
-              <span style={{ color: "var(--cool-white)" }}>JhariaWatch</span>, turns satellite
-              radar into household-level land-subsidence early warning for the Jharia Coalfield.
+              <span className="text-[var(--cool-white)]">JhariaWatch</span>, turns satellite radar
+              into household-level land-subsidence early warning for the Jharia Coalfield.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/products/jhariawatch"
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 text-[13px] font-semibold tracking-[0.08em] uppercase transition-all duration-300"
-                style={{
-                  background: "var(--cyan)",
-                  color: "var(--void)",
-                  fontFamily: "Inter Tight, sans-serif",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(0,194,255,0.85)";
-                  e.currentTarget.style.boxShadow = "0 0 40px rgba(0,194,255,0.3)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "var(--cyan)";
-                  e.currentTarget.style.boxShadow = "none";
-                }}
-              >
+            <div className="reveal delay-300 mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href="/products/jhariawatch" className="btn btn-primary group">
                 Explore JhariaWatch
-                <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
-
-              <a
-                href="#company"
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-8 py-4 text-[13px] font-semibold tracking-[0.08em] uppercase border transition-all duration-300"
-                style={{
-                  borderColor: "rgba(61,90,107,0.5)",
-                  color: "var(--text-secondary)",
-                  fontFamily: "Inter Tight, sans-serif",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(0,194,255,0.4)";
-                  e.currentTarget.style.color = "var(--cool-white)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(61,90,107,0.5)";
-                  e.currentTarget.style.color = "var(--text-secondary)";
-                }}
-              >
-                <ArrowDown size={14} style={{ color: "var(--cyan)" }} />
+              <a href="#company" className="btn btn-ghost">
                 Who We Are
               </a>
             </div>
+
+            <dl className="reveal delay-400 mt-10 flex flex-wrap gap-x-8 gap-y-3 font-tight text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+              <div>
+                <dt className="sr-only">Corporate identity number</dt>
+                <dd>CIN {SITE.cin}</dd>
+              </div>
+              <div>
+                <dt className="sr-only">Incorporated</dt>
+                <dd>Incorporated {SITE.founded} · India</dd>
+              </div>
+              <div>
+                <dt className="sr-only">Operational base</dt>
+                <dd>BIT Sindri, Dhanbad</dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Product panel */}
+          <div className="reveal delay-200">
+            <RiskPanel />
           </div>
         </div>
-      </div>
 
-      {/* Metrics strip */}
-      <div
-        className="relative z-10 w-full border-t"
-        style={{
-          borderColor: "rgba(61,90,107,0.2)",
-          background: "rgba(13,17,23,0.7)",
-          backdropFilter: "blur(20px)",
-        }}
-      >
-        <div className="container-wide py-5 sm:py-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
-            {metrics.map((m) => (
-              <MetricCounter key={m.label} {...m} />
-            ))}
-          </div>
+        {/* Metrics bento */}
+        <div className="mt-14 grid grid-cols-2 gap-3 lg:mt-16 lg:grid-cols-4 lg:gap-4">
+          {metrics.map((metric, index) => (
+            <div
+              key={metric.label}
+              className={`surface-card surface-card-hover reveal delay-${(index + 1) * 100} p-6 lg:p-7`}
+            >
+              <MetricCounter {...metric} />
+            </div>
+          ))}
         </div>
       </div>
-
     </section>
   );
 }
+

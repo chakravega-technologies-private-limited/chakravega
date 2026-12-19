@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { Brain, Factory, Globe, Cpu } from "lucide-react";
+import { Brain, Cpu, Factory, Globe } from "lucide-react";
+import { useReveal } from "@/components/useReveal";
 
 const pillars = [
   {
@@ -30,116 +30,84 @@ const pillars = [
   },
 ];
 
-export default function Company() {
-  const sectionRef = useRef<HTMLDivElement>(null);
+const statements = [
+  {
+    label: "Mission",
+    text: "To build intelligent systems that transform data into action and create measurable impact across industries and society.",
+  },
+  {
+    label: "Vision",
+    text: "To become a globally trusted deep-tech company originating from India, advancing the future of industrial intelligence, digital infrastructure, and engineering excellence.",
+  },
+];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll(".reveal").forEach((el, i) => {
-              setTimeout(() => el.classList.add("visible"), i * 100);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+export default function Company() {
+  const ref = useReveal<HTMLElement>(90);
 
   return (
-    <section id="company" className="section-padding" style={{ background: "var(--void)" }} ref={sectionRef}>
+    <section
+      id="company"
+      ref={ref}
+      className="section-padding relative"
+      style={{ background: "var(--surface)" }}
+    >
       <div className="container-wide">
-        {/* Header */}
-        <div className="max-w-3xl mb-20">
-          <div className="eyebrow mb-5 reveal">Who We Are</div>
-          <h2
-            className="text-3xl lg:text-5xl font-bold tracking-tight mb-6 reveal delay-100"
-            style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-          >
-            A Deep-Tech Company
-            <br />
-            <span style={{ color: "var(--cyan)" }}>Originating from India.</span>
-          </h2>
-          <p
-            className="text-base lg:text-lg leading-relaxed reveal delay-200"
-            style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif", maxWidth: "600px" }}
-          >
-            Chakravega Technologies was founded to address a gap: the absence of
-            deep-tech companies from India&#39;s industrial heartland that build serious,
-            high-impact intelligent systems. We operate at the intersection of engineering
-            rigor and applied intelligence, targeting problems where the stakes are real.
-          </p>
-        </div>
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          {/* Sticky intro */}
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <span className="pill reveal">01 — Who We Are</span>
 
-        {/* Divider line */}
-        <div className="section-divider mb-20 reveal delay-200" />
+            <h2 className="display reveal delay-100 mt-6 text-3xl sm:text-4xl lg:text-5xl">
+              A Deep-Tech Company
+              <br />
+              <span className="gradient-text">Originating from India.</span>
+            </h2>
 
-        {/* Four pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px" style={{ background: "rgba(61,90,107,0.15)" }}>
-          {pillars.map((pillar, i) => (
-            <div
-              key={pillar.title}
-              className={`card-enterprise p-8 reveal delay-${(i + 1) * 100}`}
-              style={{ background: "var(--surface)" }}
-            >
-              {/* Icon */}
-              <div
-                className="w-10 h-10 flex items-center justify-center mb-6 border"
-                style={{
-                  borderColor: "rgba(0,194,255,0.2)",
-                  background: "rgba(0,194,255,0.05)",
-                }}
-              >
-                <pillar.icon size={18} style={{ color: "var(--cyan)" }} />
-              </div>
+            <p className="reveal delay-200 mt-6 max-w-md text-[15px] leading-relaxed text-[var(--text-secondary)] lg:text-base">
+              Chakravega Technologies was founded to address a gap: the absence of deep-tech
+              companies from India&#39;s industrial heartland that build serious, high-impact
+              intelligent systems. We operate at the intersection of engineering rigor and applied
+              intelligence, targeting problems where the stakes are real.
+            </p>
 
-              <h3
-                className="text-base font-semibold mb-3"
-                style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-              >
-                {pillar.title}
-              </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "Inter, sans-serif" }}
-              >
-                {pillar.description}
-              </p>
-
-              {/* Bottom accent line on hover */}
-              <div
-                className="mt-6 h-px w-0 transition-all duration-500 group-hover:w-full"
-                style={{ background: "var(--cyan)" }}
-              />
+            <div className="reveal delay-300 mt-10 flex flex-col gap-3">
+              {statements.map((statement) => (
+                <div key={statement.label} className="surface-card p-6">
+                  <div className="font-tight text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--cyan)]">
+                    {statement.label}
+                  </div>
+                  <p className="mt-3 font-tight text-lg leading-snug text-[var(--cool-white)]">
+                    {statement.text}
+                  </p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-
-        {/* Mission & Vision block */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-px mt-px" style={{ background: "rgba(61,90,107,0.15)" }}>
-          <div className="p-8 lg:p-12 reveal" style={{ background: "var(--surface-2)" }}>
-            <div className="eyebrow mb-4">Mission</div>
-            <p
-              className="text-xl lg:text-2xl font-medium leading-relaxed"
-              style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-            >
-              To build intelligent systems that transform data into action and create
-              measurable impact across industries and society.
-            </p>
           </div>
-          <div className="p-8 lg:p-12 reveal delay-100" style={{ background: "var(--surface-2)" }}>
-            <div className="eyebrow mb-4">Vision</div>
-            <p
-              className="text-xl lg:text-2xl font-medium leading-relaxed"
-              style={{ fontFamily: "Inter Tight, sans-serif", color: "var(--cool-white)" }}
-            >
-              To become a globally trusted deep-tech company originating from India,
-              advancing the future of industrial intelligence, digital infrastructure, and engineering excellence.
-            </p>
+
+          {/* Pillar bento */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {pillars.map((pillar, index) => (
+              <article
+                key={pillar.title}
+                className="surface-card surface-card-hover reveal p-7 lg:p-8"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(0,194,255,0.2)] bg-[rgba(0,194,255,0.07)] text-[var(--cyan)]">
+                    <pillar.icon size={18} aria-hidden="true" />
+                  </span>
+                  <span className="font-tight text-[11px] tracking-[0.22em] text-[var(--text-muted)]">
+                    0{index + 1}
+                  </span>
+                </div>
+
+                <h3 className="mt-6 font-tight text-lg font-semibold text-[var(--cool-white)]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {pillar.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </div>
