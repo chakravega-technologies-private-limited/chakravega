@@ -1,12 +1,26 @@
-Deploying to Vercel
+# Deploying to Vercel
 
-Steps to let Vercel detect the frontend in this monorepo:
+This repository is a two-service monorepo (Next.js frontend + Express backend) deployed from the repository root
+through `vercel.json` using `experimentalServices`:
 
-1. Sign in to Vercel and import the Git repository: https://github.com/kamleshthink/CHAKRAVE
-2. In the Project Import settings, set the Root Directory to `frontend` (this tells Vercel to build the Next.js app there).
-3. Environment variables: add any required env vars for production in Vercel dashboard (e.g., `MONGODB_URI`, `RESEND_API_KEY`, etc.). Note: backend is not configured for Vercel serverless by default.
-4. Build & Output: Vercel will automatically detect Next.js and use `npm run build`.
+| Service | Root | Route prefix | Framework |
+| --- | --- | --- | --- |
+| `frontend` | `frontend` | `/` | Next.js |
+| `backend` | `backend` | `/_/backend` | Express |
 
-Notes:
-- A `frontend/vercel.json` is present to help Vercel choose the Next builder when scanning the monorepo.
-- The backend is currently an Express app and may require adaptation to Vercel Serverless Functions if you want to deploy it on Vercel (recommended: move API endpoints to `frontend/src/pages/api` or use a separate server hosting provider).
+## Steps
+
+1. Import the repository into Vercel:
+   https://github.com/chakravega-technologies-private-limited/chakravega
+2. Keep the **Root Directory** at the repository root — `vercel.json` routes each service to its own folder.
+3. Add the production environment variables in the Vercel dashboard (Project → Settings → Environment Variables):
+   `MONGODB_URI`, `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+   for the backend, and `NEXT_PUBLIC_API_BASE_URL` for the frontend.
+4. Deploy. Vercel builds the frontend with `npm run build` (Next.js) and runs the backend as an Express service.
+
+## Notes
+
+- `.vercelignore` excludes `node_modules` and local `.env*` files from uploads.
+- The frontend also ships self-contained route handlers (`frontend/src/app/api/contact`, `.../api/cookie-consent`,
+  `.../api/health`) so the marketing site keeps working even if the separate backend service is unavailable.
+- Never commit real credentials — set them only in the Vercel dashboard or in local `.env.local` files.
